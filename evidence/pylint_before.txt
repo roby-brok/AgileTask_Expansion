@@ -1,0 +1,24 @@
+************* Module app.logic
+app\logic.py:19:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+app\logic.py:35:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+app\logic.py:43:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+app\logic.py:50:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module tests.test_logic
+tests\test_logic.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+tests\test_logic.py:15:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+tests\test_logic.py:25:0: C0115: Missing class docstring (missing-class-docstring)
+tests\test_logic.py:30:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:35:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:39:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:45:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:51:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:58:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:62:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:66:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:73:0: C0115: Missing class docstring (missing-class-docstring)
+tests\test_logic.py:75:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests\test_logic.py:87:4: C0116: Missing function or method docstring (missing-function-docstring)
+
+-----------------------------------------------------------------------------------------------------
+Your code has been rated at 8.38/10 (previous run: 8.38/10, +0.00) -- below fail-under threshold (10)
+
