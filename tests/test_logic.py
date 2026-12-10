@@ -1,9 +1,12 @@
+"""Tests for the task logic and the notifications."""
+
 import io
 import unittest
 from contextlib import redirect_stdout
 
+from app.exporters import EmailTextExporter, LogTextExporter
 from app.logic import Notifier, Task, TaskManager, TaskNotFoundError
-from app.notifiers import ConsoleLogNotifier, EmailNotifier
+from app.notifiers import PrintNotifier
 
 
 class PushNotifier(Notifier):
@@ -17,57 +20,65 @@ class PushNotifier(Notifier):
 
 
 class TestTaskManager(unittest.TestCase):
+    """Adding, finding, listing and completing tasks."""
 
     def setUp(self):
         self.manager = TaskManager()
+        self.task = self.manager.add_task("Write report")
 
     def test_add_task_returns_task_with_id_and_title(self):
-        task = self.manager.add_task("Write report")
-        self.assertEqual(task.task_id, 1)
-        self.assertEqual(task.title, "Write report")
+        """The first task gets id 1 and keeps its title."""
+        self.assertEqual(self.task.task_id, 1)
+        self.assertEqual(self.task.title, "Write report")
 
     def test_new_task_is_open(self):
-        task = self.manager.add_task("Write report")
-        self.assertFalse(task.completed)
+        """A new task is not completed."""
+        self.assertFalse(self.task.completed)
 
     def test_complete_task_marks_task_as_done(self):
-        task = self.manager.add_task("Write report")
-        with redirect_stdout(io.StringIO()):
-            self.manager.complete_task(task.task_id)
-        self.assertTrue(task.completed)
+        """complete_task() changes the state of the task."""
+        self.manager.complete_task(self.task.task_id)
+        self.assertTrue(self.task.completed)
 
     def test_list_tasks_returns_every_task_in_order(self):
-        self.manager.add_task("Write report")
+        """The list keeps the order in which we added the tasks."""
         self.manager.add_task("Book room")
         titles = [task.title for task in self.manager.list_tasks()]
         self.assertEqual(titles, ["Write report", "Book room"])
 
     def test_empty_title_is_rejected(self):
+        """An empty title, or only spaces, gives an error and adds nothing."""
         for title in ["", "   "]:
             with self.subTest(title=title):
                 with self.assertRaises(ValueError):
                     self.manager.add_task(title)
-        self.assertEqual(self.manager.list_tasks(), [])
+        self.assertEqual(self.manager.list_tasks(), [self.task])
 
     def test_get_task_with_unknown_id_raises_task_not_found(self):
+        """get_task() gives a clear error when the id doesn't exist."""
         with self.assertRaises(TaskNotFoundError):
             self.manager.get_task(99)
 
     def test_complete_task_with_unknown_id_raises_task_not_found(self):
+        """complete_task() gives the same error as get_task()."""
         with self.assertRaises(TaskNotFoundError):
             self.manager.complete_task(99)
 
     def test_mark_complete_twice_keeps_task_done(self):
-        task = self.manager.add_task("Write report")
-        task.mark_complete()
-        task.mark_complete()
-        self.assertTrue(task.completed)
+        """Completing a task two times is safe."""
+        self.task.mark_complete()
+        self.task.mark_complete()
+        self.assertTrue(self.task.completed)
 
 
 class TestNotifications(unittest.TestCase):
+    """What happens outside the task list when a task is completed."""
 
     def test_old_log_and_email_output_is_preserved(self):
-        manager = TaskManager([ConsoleLogNotifier(), EmailNotifier()])
+        """The user sees exactly the same two lines as in Week 4."""
+        manager = TaskManager(
+            [PrintNotifier(LogTextExporter()), PrintNotifier(EmailTextExporter())]
+        )
         task = manager.add_task("Write report")
         output = io.StringIO()
         with redirect_stdout(output):
@@ -79,12 +90,12 @@ class TestNotifications(unittest.TestCase):
         )
 
     def test_new_push_notifier_plugs_in_without_changing_task_manager(self):
-        manager = TaskManager([ConsoleLogNotifier()])
+        """Open-Closed Principle: a new channel is only a new class."""
+        manager = TaskManager()
         push = PushNotifier()
         manager.register_notifier(push)
         task = manager.add_task("Write report")
-        with redirect_stdout(io.StringIO()):
-            manager.complete_task(task.task_id)
+        manager.complete_task(task.task_id)
         self.assertEqual(push.sent, ["[PUSH] Write report is done"])
 
 

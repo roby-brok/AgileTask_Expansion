@@ -55,3 +55,35 @@ The `Notifier` interface stays in `logic.py`, because `TaskManager` is the one t
 **Check:** all 10 tests are still green. In `tests/test_logic.py` we only changed the import lines, not the tests. The test that checks the exact `[LOG]` and `[EMAIL]` lines passes, so the user sees the same output as before.
 
 **Still open:** the two `# SMELL` comments moved to `notifiers.py` with the classes. We wanted to do one small step at a time, so we leave them for Phase 4.
+
+---
+
+## Phase 4: Open-Closed Principle (UPDATE)
+
+**New requirement:** the customer wants the completed tasks in JSON too, so another program can read them.
+
+**Why the old design was Rigid:** after Phase 3 each notifier called one fixed function (`log_line` or `email_line`). To add JSON we had two options, and both were bad: an `if format == "json"` inside the notifier, that grows with every new format, or a third copy of the same class.
+
+In Phase 3 we used simple functions on purpose, because we only had text. JSON is the "first bullet" from the lecture: the change really came, so now the abstraction is worth it.
+
+**What we did:**
+
+- `app/exporters.py` (new) has an abstract class `Exporter` with one method, `export(task)`. `LogTextExporter`, `EmailTextExporter` and `JsonExporter` are the three formats. `messages.py` is gone, its two lines moved here.
+- `PrintNotifier` takes any `Exporter` and prints what it returns. It replaces `ConsoleLogNotifier` and `EmailNotifier`, so both smells from Phase 2 are fixed:
+  - **Needless Repetition:** one class instead of two copies.
+  - **Opacity:** the name now says what the class does, it prints.
+
+```python
+TaskManager([PrintNotifier(LogTextExporter())])   # [LOG] Task completed: Write report
+TaskManager([PrintNotifier(JsonExporter())])      # {"id": 1, "title": "Write report", "description": "", "completed": true}
+```
+
+**Check:**
+
+- We wrote the new tests first. They failed with `No module named 'app.exporters'`, then we wrote the code and they passed. Now we have 14 tests, all green.
+- The test for the old `[LOG]` and `[EMAIL]` lines still expects exactly the same text.
+- `test_new_csv_format_plugs_in_without_changing_the_app` adds a CSV format only inside the test file. No file in `app/` changed for it, so the design is really open for extension and closed for modification.
+
+**Boy Scout Rule:** we also cleaned `tests/test_logic.py`, because we had to open it anyway. The same task was created again in almost every test, so now `setUp` does it once. Every test has a short docstring.
+
+**Trade-off:** `ConsoleLogNotifier` and `EmailNotifier` don't exist any more, so code that uses them has to change. Today only our tests use them. The decision is in `docs/RATIONALE.md` (RD-004).

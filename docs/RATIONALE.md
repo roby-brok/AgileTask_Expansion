@@ -81,3 +81,30 @@ This follows the Open-Closed Principle: `TaskManager` is open for extension (new
 - Docstrings on every class and public method.
 - `tasks` and `next_id` are now private (`_tasks`, `_next_id`). Other code uses `list_tasks()` and `get_task()`.
 - f-strings instead of joining strings with `+`.
+
+---
+
+## RD-004: Exporter interface for the output formats
+
+**Date:** 2026-12-10
+**Proposed by:** Roberto (Developer), to review with the team
+
+**Context (the design smell):**
+`ConsoleLogNotifier` and `EmailNotifier` were the same class written twice (Needless Repetition), and `EmailNotifier` never sent an email (Opacity). Each one decided both the words and the channel, so they had two reasons to change. When the customer asked for JSON output too, the only ways to add it were an `if/else` or one more copy of the class.
+
+**Options we looked at:**
+1. An `if/else` on the format inside the notifier. It is quick, but we have to edit it for every new format.
+2. One notifier class for each format and channel. With 3 formats and 2 channels we would need 6 classes.
+3. A small `Exporter` interface for the format, and one `PrintNotifier` that receives it. **This is what we chose.**
+
+**Decision:**
+- `Exporter` is an abstract class with one method, `export(task)`. It only decides the format.
+- `PrintNotifier` only decides the channel. It gets its exporter in the constructor.
+- `Task`, `TaskManager` and `Notifier` stay in `app/logic.py`, which doesn't know about formats or printing.
+
+**Result:**
+- 14 tests, all passing. The old text output is exactly the same.
+- A CSV format written only in the tests works without touching `app/`.
+
+**Trade-off:**
+There are more small classes to read. `ConsoleLogNotifier()` is now `PrintNotifier(LogTextExporter())`, and `EmailNotifier()` is now `PrintNotifier(EmailTextExporter())`.

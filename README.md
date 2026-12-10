@@ -19,7 +19,9 @@ In this repo we plan and start the expansion of AgileTask, our simple task manag
 AgileTask_Expansion/
 ├── app/
 │   ├── __init__.py
-│   └── logic.py         # Task, TaskManager and the Notifier classes
+│   ├── exporters.py     # Output formats: text and JSON
+│   ├── logic.py         # Task, TaskManager and the Notifier interface
+│   └── notifiers.py     # PrintNotifier, the channel that prints
 ├── docs/
 │   ├── BACKLOG.md       # Product Backlog
 │   ├── DOD.md           # Team Definition of Done
@@ -27,19 +29,32 @@ AgileTask_Expansion/
 │   └── REFLECTION.md    # Sprint Zero review answers
 ├── tests/
 │   ├── __init__.py
-│   └── test_logic.py    # Unit tests
+│   ├── test_exporters.py
+│   └── test_logic.py
+├── evidence/            # Pylint reports, before and after
 ├── .gitignore
-└── README.md
+├── POLISH_LOG.md        # Week 12: what we cleaned and why
+├── README.md
+└── requirements-dev.txt # pylint and pytest
 ```
 
 ## How to run the tests
 
-You need Python 3.10 or newer. We only use `unittest` from the standard library, so there is nothing to install.
+You need Python 3.10 or newer. The app and the tests only use the standard library, so there is nothing to install.
 
 From the repo folder run:
 
 ```bash
 python -m unittest discover -s tests -v
+```
+
+## Week 12: Project Polish
+
+On the branch `project-polish` we cleaned the design with SRP and OCP and added JSON output. Read `POLISH_LOG.md` for the details. To check the code quality:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pylint app tests
 ```
 
 ## Progression
