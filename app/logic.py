@@ -40,6 +40,9 @@ class Notifier(ABC):
         """React to a task that has just been completed."""
 
 
+# SMELL: Needless Repetition - ConsoleLogNotifier and EmailNotifier are the same
+# class written twice. Both build a sentence about the task and print it with a
+# [TAG] in front. Only the tag and the words are different.
 class ConsoleLogNotifier(Notifier):
     """Prints the [LOG] line that complete_task() used to print."""
 
@@ -47,6 +50,8 @@ class ConsoleLogNotifier(Notifier):
         print(f"[LOG] Task completed: {task.title}")
 
 
+# SMELL: Opacity - the name says "email", but this class never sends an email. It
+# only prints a line on the screen, and you have to read the body to find out.
 class EmailNotifier(Notifier):
     """Prints the [EMAIL] line that complete_task() used to print."""
 
