@@ -2,14 +2,8 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from app.logic import (
-    ConsoleLogNotifier,
-    EmailNotifier,
-    Notifier,
-    Task,
-    TaskManager,
-    TaskNotFoundError,
-)
+from app.logic import Notifier, Task, TaskManager, TaskNotFoundError
+from app.notifiers import ConsoleLogNotifier, EmailNotifier
 
 
 class PushNotifier(Notifier):
