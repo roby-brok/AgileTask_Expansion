@@ -59,4 +59,6 @@ python -m pylint app tests
 
 ## Progression
 
-`SETUP` (roles/repo) → `ADD` (DoD) → `UPDATE` (estimated backlog) → `REFACTOR` (spike / Boy Scout Rule) → `REFLECT`
+Week 4: `SETUP` (roles/repo) → `ADD` (DoD) → `UPDATE` (estimated backlog) → `REFACTOR` (spike / Boy Scout Rule) → `REFLECT`
+
+Week 12: `SETUP` (baseline) → `AUDIT` (smells) → `REFACTOR` (SRP) → `UPDATE` (OCP, JSON) → `REFLECT`

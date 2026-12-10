@@ -1,0 +1,18 @@
+************* Module app.exporters
+app\exporters.py:13:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+app\exporters.py:21:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+app\exporters.py:28:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+app\exporters.py:35:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module app.logic
+app\logic.py:19:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+app\logic.py:35:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module app.notifiers
+app\notifiers.py:7:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module tests.test_exporters
+tests\test_exporters.py:14:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module tests.test_logic
+tests\test_logic.py:12:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+
+-----------------------------------------------------------------------------------------------------
+Your code has been rated at 9.43/10 (previous run: 9.43/10, +0.00) -- below fail-under threshold (10)
+
